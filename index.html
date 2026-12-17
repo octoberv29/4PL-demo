@@ -2,23 +2,23 @@
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grand Line OS — демо: кабинет клиента и кабинет исполнителя</title>
+<title>Демо 4PL — кабинет клиента и кабинет исполнителя</title>
 <style>
 /* The shell holds only the side switch. Each cabinet is its own untouched page in a frame:
    client.html is the client-side demo as published, executor.html is the service provider's cabinet. */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/manrope-cyrillic.woff2") format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/manrope-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-:root{--ink:#14212b;--paper:#f1ede4;--surface:#fbf9f4;--quiet-on-ink:#9faab0;--line-on-ink:#2c3a45;--bar:2.75rem;}
+:root{--ink:#17251d;--paper:#f3f4f4;--surface:#ffffff;--quiet-on-ink:#a3aea7;--line-on-ink:#2c3d33;--bar:2.75rem;}
 *{box-sizing:border-box;}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);font-family:"Manrope",Arial,sans-serif;}
 .side-bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:10;display:flex;align-items:center;justify-content:center;gap:1rem;padding:0 1rem;background:var(--ink);border-bottom:1px solid var(--line-on-ink);}
 .side-note{position:absolute;left:1rem;color:var(--quiet-on-ink);font-size:.75rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;}
-.side-switch{display:inline-flex;padding:.1875rem;gap:.125rem;background:#0d171f;border:1px solid var(--line-on-ink);border-radius:999px;}
+.side-switch{display:inline-flex;padding:.1875rem;gap:.125rem;background:#0f1a14;border:1px solid var(--line-on-ink);border-radius:999px;}
 .side-btn{appearance:none;border:0;margin:0;padding:.3125rem .875rem;border-radius:999px;background:transparent;color:var(--quiet-on-ink);font:inherit;font-size:.8125rem;font-weight:700;line-height:1.25rem;white-space:nowrap;cursor:pointer;}
 .side-btn:hover{color:#fff;}
-.side-btn:focus-visible{outline:2px solid #8ea4ff;outline-offset:2px;}
+.side-btn:focus-visible{outline:2px solid #ffcc29;outline-offset:2px;}
 .side-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);}
-.side-btn[data-news]::after{content:"";display:inline-block;width:.4375rem;height:.4375rem;margin-left:.4375rem;border-radius:50%;background:#e0a13c;vertical-align:.0625rem;}
+.side-btn[data-news]::after{content:"";display:inline-block;width:.4375rem;height:.4375rem;margin-left:.4375rem;border-radius:50%;background:#ffcc29;vertical-align:.0625rem;}
 .side-frames{position:fixed;inset:var(--bar) 0 0 0;}
 .side-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper);}
 .side-frame[data-off]{visibility:hidden;pointer-events:none;}
@@ -27,7 +27,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);font-fami
 </head>
 <body>
 <header class="side-bar">
-  <span class="side-note">Grand Line OS · демо на условных данных</span>
+  <span class="side-note">Демо 4PL · условные данные</span>
   <div class="side-switch" role="group" aria-label="Сторона кабинета">
     <button type="button" class="side-btn" data-side="client" aria-pressed="false">Кабинет клиента</button>
     <button type="button" class="side-btn" data-side="executor" aria-pressed="false">Кабинет исполнителя</button>
@@ -55,9 +55,9 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);font-fami
   window.addEventListener('message',function(e){
     var d=e.data, from=Object.keys(frames).filter(function(k){ return frames[k].contentWindow===e.source; })[0];
     if(e.origin!==location.origin||!from||!d||typeof d.type!=='string') return;
-    if(d.type==='gll-link-request'&&from==='client'&&d.req){ link.req=d.req; post('executor',{type:'gll-link-request',req:d.req}); news('executor'); }
-    else if(d.type==='gll-link-reply'&&from==='executor'){ link.reply=d.reply||null; post('client',{type:'gll-link-reply',reply:link.reply}); if(link.reply) news('client'); }
-    else if(d.type==='gll-link-hello'&&from==='executor'&&link.req){ post('executor',{type:'gll-link-request',req:link.req}); }
+    if(d.type==='demo-link-request'&&from==='client'&&d.req){ link.req=d.req; post('executor',{type:'demo-link-request',req:d.req}); news('executor'); }
+    else if(d.type==='demo-link-reply'&&from==='executor'){ link.reply=d.reply||null; post('client',{type:'demo-link-reply',reply:link.reply}); if(link.reply) news('client'); }
+    else if(d.type==='demo-link-hello'&&from==='executor'&&link.req){ post('executor',{type:'demo-link-request',req:link.req}); }
   });
   btns.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.side); }); });
   window.addEventListener('hashchange',function(){ show(location.hash.slice(1)); });
