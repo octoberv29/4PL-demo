@@ -1036,7 +1036,7 @@ button,input,select{color:inherit;font:inherit;}
           <label class="field">Пароль<input value="{{ password }}" sc-camel-on-input="{{ onPass }}" type="password" placeholder="Пароль"></label>
           <button sc-camel-on-click="{{ doLogin }}" class="button button-primary auth-submit">Войти</button>
         </div>
-        <p class="auth-support">Демо на данных «Демо-клиент» — нажмите «Войти».<br>Доступ к рабочему кабинету выдаётся по приглашению оператора.</p>
+        <p class="auth-support">Демо-кабинет для Gorilla Asia на условных данных — нажмите «Войти».<br>Доступ к рабочему кабинету выдаётся по приглашению оператора.</p>
       </div>
     </section>
   </main>
@@ -1080,9 +1080,9 @@ button,input,select{color:inherit;font:inherit;}
         </button>
       </sc-if>
       <div class="{{ accountCls }}">
-        <span class="user-avatar">Д</span>
+        <span class="user-avatar">G</span>
         <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}">
-          <span style="min-width:0;"><strong>Представитель клиента</strong><small>Демо-клиент</small></span>
+          <span style="min-width:0;"><strong>Представитель клиента</strong><small>Gorilla Asia</small></span>
           <button class="rail-logout" sc-camel-on-click="{{ doLogout }}">Выйти</button>
         </sc-if>
       </div>
@@ -1617,7 +1617,7 @@ button,input,select{color:inherit;font:inherit;}
           <div>
             <p class="eyebrow">Файлы по рейсам</p>
             <h1>Документы</h1>
-            <p>Все доступные документы по рейсам Демо-клиента, за всё время.</p>
+            <p>Все доступные документы по рейсам Gorilla Asia, за всё время.</p>
           </div>
           <div class="period-stamp"><span>Период по погрузке</span><strong class="mono">{{ docPeriod }}</strong></div>
         </div>
@@ -2061,7 +2061,7 @@ class Component extends DCLogic {
     toast:'', toastIcon:'download'
   };
 
-  DATA = {"meta":{"client":"ТОО «Демо-клиент»"},
+  DATA = {"meta":{"client":"Gorilla Asia"},
   "shipments":[
     {"code":"DL-2610-201","requires_customs":true,"route":{"country_from":"Китай","origin":"Циндао","destination":"Алматы"},"cargo":"Картофель фри, заморозка","weight_kg":19800,"volume_m3":74.0,"temp_regime":"да, −18°C","state":"IN_TRANSIT","state_label":"В пути","headline":"В пути — транзит к получателю","attention":false,
       "transport":{"carrier":"ТОО «Карго-Норд»","vehicle_plate":"212 KZ07 14","mode":"АВТО · рефрижератор","planned_date":"12 октября","stops":[{"city":"Циндао","type":"PICKUP"},{"city":"Хоргос","type":"BORDER"},{"city":"Алматы","type":"DROPOFF"}]},
@@ -2420,7 +2420,7 @@ class Component extends DCLogic {
   raw(){ const list=this.DATA.shipments||[]; return this.state.requestSent ? [this.requestedTrip()].concat(list) : list; }
   // Two-sided demo: inside the shell the request also lands in the executor's inbox. Opened on its own, the page sends nothing.
   linkSend(){ if(window.parent===window) return; const t=this.requestedTrip();
-    try{ window.parent.postMessage({type:'demo-link-request',req:{id:t.code, client:'Демо-клиент', origin:t.route.origin, country:t.route.country_from, customs:!!t.requires_customs, dest:t.route.destination, cargo:t.cargo, temp:t.temp_regime!=='нет'}}, location.origin); }catch(err){} }
+    try{ window.parent.postMessage({type:'demo-link-request',req:{id:t.code, client:'Gorilla Asia', origin:t.route.origin, country:t.route.country_from, customs:!!t.requires_customs, dest:t.route.destination, cargo:t.cargo, temp:t.temp_regime!=='нет'}}, location.origin); }catch(err){} }
   requestedTrip(){
     const s=this.state; const origin=this.originObj(s.originKey); const cargo=this.CARGOS.find(c=>c.key===s.cargoKey)||this.CARGOS[0];
     const country=((this.ORIGINS.find(g=>g.items.indexOf(origin)>=0)||{}).group||'').replace(/^\S+\s/,'').replace(/\s*\(.*\)$/,'');
@@ -2798,9 +2798,9 @@ class Component extends DCLogic {
       navRow('lm','Последняя миля','pin_drop',['lm'])
     ];
 
-    const titles={new:['Новая заявка','Сборка 4PL-цепочки'],ai:['AI-план','Рекомендации перед запуском'],orch:['Оркестрация','Цепочка из контрагентов'],list:['Демо-клиент',''],docs:['Демо-клиент',''],wh:['Склад · Алматы / Астана','Ответственное хранение'],lm:['Последняя миля','Развозка по точкам']};
+    const titles={new:['Новая заявка','Сборка 4PL-цепочки'],ai:['AI-план','Рекомендации перед запуском'],orch:['Оркестрация','Цепочка из контрагентов'],list:['Gorilla Asia',''],docs:['Gorilla Asia',''],wh:['Склад · Алматы / Астана','Ответственное хранение'],lm:['Последняя миля','Развозка по точкам']};
     const clientTitle=(titles[cs]||['',''])[0], clientSubtitle=(titles[cs]||['',''])[1];
-    const clientKicker=(scList||scDocs)?'Контур клиента':'Демо-клиент';
+    const clientKicker=(scList||scDocs)?'Контур клиента':'Gorilla Asia';
     const notCard=!scCard;
 
     const showStepper=scNew||scAI||scOrch;
