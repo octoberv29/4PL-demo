@@ -39,7 +39,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);font-fami
   var SIDES={client:{src:'client.html',title:'Кабинет клиента'},executor:{src:'executor.html',title:'Кабинет исполнителя'}};
   var box=document.getElementById('frames'), frames={}, btns=[].slice.call(document.querySelectorAll('.side-btn'));
   function show(side){
-    if(!SIDES[side]) side='executor';
+    if(!SIDES[side]) side='client';
     // a cabinet is loaded on first use and then kept, so each side keeps its state while you switch
     if(!frames[side]){ var f=document.createElement('iframe'); f.className='side-frame'; f.id='frame-'+side; f.title=SIDES[side].title; f.src=SIDES[side].src; box.appendChild(f); frames[side]=f; }
     Object.keys(frames).forEach(function(k){ if(k===side) frames[k].removeAttribute('data-off'); else frames[k].setAttribute('data-off',''); });
@@ -61,7 +61,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);font-fami
   });
   btns.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.side); }); });
   window.addEventListener('hashchange',function(){ show(location.hash.slice(1)); });
-  show(location.hash.slice(1)||'executor');
+  show(location.hash.slice(1)||'client');
 })();
 </script>
 </body></html>
